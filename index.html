@@ -1608,7 +1608,7 @@
     };
 
     // Memory-Spielfeld: Platzhalter-Jahreszahlen (Jahreszahl Nr. n gehört zu bild<n>.jpg)
-    const MEMORY_YEARS = ['1968', '1975', '1984', '1992', '2001', '2010'];
+    const MEMORY_YEARS = ['1967', '1976', '1996', '2004', '2015', '2026'];
     const MEMORY_IMAGE_COUNT = 6;
     // Pärchen: Jahreszahlen werden aufsteigend sortiert, die kleinste gehört zu bild1.jpg, die größte zu bild6.jpg
     const MEMORY_YEARS_SORTED = MEMORY_YEARS.slice().sort((x, y) => Number(x) - Number(y));
@@ -1705,11 +1705,11 @@
     // Formspark: Die Daten gehen per POST (JSON) an https://submit-form.com/<FORM-ID>.
     // >>> Hier die eigene Formspark-Form-ID eintragen (Teil der Form-URL nach "https://submit-form.com/"). <<<
     // Solange das Feld leer ist, wird NICHTS gesendet (Testmodus: der Ablauf läuft trotzdem weiter, Hinweis in der Konsole).
-    const FORMSPARK_FORM_ID = '';
+    const FORMSPARK_FORM_ID = '1g8lSIgzI';
     const FORMSPARK_BASE_URL = 'https://submit-form.com';
     const RSVP_TIMEOUT_MS = 10000;                 // Abbruch der Anfrage nach 10 s
     const RSVP_FORM_DELAY_MS = 600;                // Pause nach dem letzten Wort von audio_7, dann erscheint das Formular
-    const RSVP_THANKS_MS = 2600;                   // So lange bleibt die Bestätigung oben sichtbar
+    const RSVP_THANKS_MS = 2600;                   // So lnge bleibt die Bestätigung oben sichtbar
     const BYE_DELAY_MS = 1000;                     // Pause (1 s) nach dem Ausblenden von Eingabefeld und Buttons, dann audio_8.mp3
     const BYE_SPEECH_TEXT = "Perfekt, das war's von mir. Tschüssi und bis bald.";   // audio_8.mp3
     const BYE_SPEECH_FALLBACK_S = 5;               // Textdauer, falls audio_8.mp3 nicht abgespielt werden kann
@@ -1725,7 +1725,7 @@
       { id: 'L5',  x: 10, y: 27 },
       { id: 'L6',  x: 27, y: 24 },
       { id: 'L7',  x: 21, y: 38 },
-      { id: 'L8',  x: 45, y: 39 },
+      { id: 'L8',  x: 45, y: 39 },a
       { id: 'L9',  x: 71, y: 38 },
       { id: 'L10', x: 92, y: 34 },
       { id: 'L11', x: 14, y: 46 },
