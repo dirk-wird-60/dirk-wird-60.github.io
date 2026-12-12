@@ -1110,7 +1110,7 @@
     /* Sprechblase unten auf dem roten Umschlag (über dem Umschlag, ohne Sprechblasen-Spitze) */
     .speech-stack.on-envelope {
       z-index: 70;
-      bottom: calc(max(4svh, 16px) + 4vw);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);   /* ganz unten, aber noch komplett im Bild */
     }
 
     .speech-stack.on-envelope .speech-bubble::after {
@@ -1608,7 +1608,7 @@
     };
 
     // Memory-Spielfeld: Platzhalter-Jahreszahlen (Jahreszahl Nr. n gehört zu bild<n>.jpg)
-    const MEMORY_YEARS = ['1967', '1976', '1996', '2004', '2015', '2026'];
+    const MEMORY_YEARS = ['1967', '1976', '1996', '2004', '2014', '2026'];
     const MEMORY_IMAGE_COUNT = 6;
     // Pärchen: Jahreszahlen werden aufsteigend sortiert, die kleinste gehört zu bild1.jpg, die größte zu bild6.jpg
     const MEMORY_YEARS_SORTED = MEMORY_YEARS.slice().sort((x, y) => Number(x) - Number(y));
@@ -1661,7 +1661,7 @@
     const ENVELOPE_OPEN_DELAY_MS = 700;            // Pause nach der Landung, dann klappt die Lasche auf
     const ENVELOPE_FLAP_MS = 1200;                 // Dauer des Aufklappens
     const ENVELOPE_PAPER_MS = 1900;                // Dauer des Herausgleitens des Papiers
-    const PAPER_END_BOTTOM = 0.46;                 // Unterkante des Papiers am Ende (Anteil der Umschlaghöhe, von oben)
+    const PAPER_END_BOTTOM = 0.34;                 // Unterkante des Papiers am Ende (Anteil der Umschlaghöhe, von oben). Vorher 0.46: Die Tasche (V-Kante bei 30-38 %) verdeckte den unteren Rand. Kleiner = weiter oben.
     const PAPER_START_TOP = 0.40;                  // Oberkante des Papiers im Umschlag (versteckt hinter der Tasche)
 
     // ---------------------------------------------------------------------
@@ -1670,7 +1670,7 @@
     // ---------------------------------------------------------------------
     const SLIDE_SPEECH_TEXT = 'Falls Du Dirks Einladung schon fertig gelesen hast, schiebe den Umschlag doch nochmal zur Seite, damit wir uns wieder sehen können.';   // audio_5.mp3
     const SLIDE_SPEECH_FALLBACK_S = 9;             // Textdauer, falls audio_5.mp3 nicht abgespielt werden kann
-    const SLIDE_START_DELAY_MS = 3700;             // Lesezeit: Pause nach dem Herausgleiten der Einladung, dann startet audio_5.mp3 (vorher 1200 ms)
+    const SLIDE_START_DELAY_MS = 10000;            // Lesezeit: 10 Sekunden Pause nach dem Herausgleiten der Einladung, dann startet audio_5.mp3 mit Sprechblase
     const SLIDE_SPEECH_HOLD_MS = 500;              // So lange bleibt die fertige Sprechblase nach dem Ende von audio_5.mp3 stehen, bevor das Schieben freigegeben wird
 
     // Verschieben des Umschlags: automatisches Ausgleiten am Rand
